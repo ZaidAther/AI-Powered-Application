@@ -42,3 +42,8 @@ Thumbs.db
 # Turtle
 turtle-build/
   
+# Python backend
+__pycache__/
+*.pyc
+.venv/
+.env

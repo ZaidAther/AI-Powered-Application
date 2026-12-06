@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, session, url_for, render_template
 from flask_mail import Mail, Message
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired
 import mysql.connector
+import os
 import re
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -13,8 +14,8 @@ CORS(app)
 
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 465
-app.config['MAIL_USERNAME'] = 'your-email@gmail.com'
-app.config['MAIL_PASSWORD'] = 'YOUR_MAIL_APP_PASSWORD'
+app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')  # Gmail app password, from .env
 app.config['MAIL_USE_TLS'] = False
 app.config['MAIL_USE_SSL'] = True
 app.secret_key = secrets.token_urlsafe(16)
@@ -26,10 +27,10 @@ serializer = URLSafeTimedSerializer(app.secret_key)
 
 def get_db_connection():
     conn = mysql.connector.connect(
-        host='localhost',
-        user='root',
-        password='YOUR_DB_PASSWORD',
-        database='Fitness_db'
+        host=os.getenv('DB_HOST', 'localhost'),
+        user=os.getenv('DB_USER', 'root'),
+        password=os.getenv('DB_PASSWORD', ''),
+        database=os.getenv('DB_NAME', 'Fitness_db')
     )
     return conn
 
